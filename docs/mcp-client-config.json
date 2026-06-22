@@ -1,0 +1,10 @@
+{
+  "_comment": "Example: register the WanderWise MCP server with any MCP-capable client (Claude Desktop, Gemini CLI, Antigravity, etc.). Replace /absolute/path/to with your clone location. The server needs no API keys.",
+  "mcpServers": {
+    "wanderwise-tools": {
+      "command": "python",
+      "args": ["-m", "wanderwise_tools.server"],
+      "cwd": "/absolute/path/to/wanderwise-agent"
+    }
+  }
+}

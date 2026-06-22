@@ -1,0 +1,43 @@
+flowchart TD
+    U([Traveller]):::user
+
+    subgraph ADK["Google ADK · multi-agent system"]
+        direction TB
+        ROOT["trip_planner<br/><i>root orchestrator</i>"]:::root
+        DR["destination_researcher"]:::agent
+        WA["weather_advisor"]:::agent
+        AS["attractions_scout"]:::agent
+        ROOT -- AgentTool --> DR
+        ROOT -- AgentTool --> WA
+        ROOT -- AgentTool --> AS
+    end
+
+    subgraph MCP["wanderwise-tools · custom MCP server (stdio)"]
+        direction TB
+        T1["geocode"]:::tool
+        T2["get_weather"]:::tool
+        T3["find_attractions"]:::tool
+        T4["get_place_summary"]:::tool
+    end
+
+    SEC{{"Security layer<br/>host allowlist · input validation<br/>SSRF guard · retry/backoff"}}:::sec
+
+    API[("Free public APIs<br/>OSM Nominatim · Open-Meteo<br/>Overpass · Wikipedia")]:::api
+
+    U -- "trip request<br/>(destination, dates, interests)" --> ROOT
+    DR -. MCPToolset .-> T1 & T4
+    WA -. MCPToolset .-> T1 & T2
+    AS -. MCPToolset .-> T1 & T3
+    T1 & T2 & T3 & T4 --> SEC
+    SEC -- "https only" --> API
+    ROOT == "grounded, cited<br/>day-by-day itinerary" ==> U
+
+    classDef user fill:#1f2937,stroke:#111827,color:#fff;
+    classDef root fill:#2563eb,stroke:#1e40af,color:#fff;
+    classDef agent fill:#3b82f6,stroke:#1e40af,color:#fff;
+    classDef tool fill:#10b981,stroke:#047857,color:#fff;
+    classDef sec fill:#f59e0b,stroke:#b45309,color:#1f2937;
+    classDef api fill:#e5e7eb,stroke:#9ca3af,color:#111827;
+
+    style ADK fill:#eff6ff,stroke:#60a5fa,stroke-width:2px,color:#1e3a8a;
+    style MCP fill:#ecfdf5,stroke:#34d399,stroke-width:2px,color:#065f46;

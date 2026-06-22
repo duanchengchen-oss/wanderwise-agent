@@ -1,0 +1,19 @@
+# Local one-command run: `docker compose up --build`
+# Requires a `.env` file with GOOGLE_API_KEY (copy from .env.example).
+services:
+  wanderwise:
+    build: .
+    image: wanderwise-agent:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
+    restart: unless-stopped
+    # Basic hardening for a network-exposed service.
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
